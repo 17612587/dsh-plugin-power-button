@@ -4,6 +4,21 @@ All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] — 2026-12-29
+
+### Fixed
+
+- **DSH 0.3.x / 0.4.x 上按钮被挤到账号行外、只剩一条灰边。** 根因是 shell 结构变了：
+  0.2.x 把 `data-slot="sidebar.settings"` 直接打在那一行上（它本身是 flex 行），而 0.3.0
+  起外壳渲染的是 `div.settingsArea`（块级盒子），`data-slot` 属性落到它内部的包装层上，
+  该包装层唯一的孩子是整行宽的账号按钮。插件原来把按钮 append 进这个包装层，结果变成
+  **嵌套在账号按钮内部**，被行宽裁切成一条竖线（实测账号按钮 `x=171,w=306` 而按钮在
+  `x=479`，完全落在行外）。
+  现在改为：优先用 `.settingsArea` 祖先作为宿主行，把该行变成 flex 行、让账号按钮
+  `flex:1 1 auto` 让出宽度，按钮作为兄弟节点排在右侧；并用 MutationObserver 在宿主每次
+  重渲染后重新断言布局（React 会重写它拥有的行内样式，一次性写入会被覆盖）。
+  实测修复后账号按钮 `171..429`、电源按钮 `431..479`，同一行并排，菜单正常弹出。
+
 ## [0.1.2] — 2026-12-29
 
 ### Changed
