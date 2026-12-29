@@ -1058,11 +1058,18 @@ await test('client bundle: registers, claims both slots and installs the row sty
     const dispose = styles[0].callback()
     assert.equal(document.appended.length, 1, 'the stylesheet must be appended to <head>')
     const css = document.appended[0].textContent
-    assert.match(css, /\[data-slot="sidebar\.settings"\]\[data-dsh-power-row\]\{[\s\S]*display:flex!important/)
+    // The row is marked by ROW_ATTRIBUTE and may be either the slot wrapper or the
+    // `.settingsArea` contents-wrapper it sits inside, so the rule is keyed on the
+    // attribute alone.
+    assert.match(css, /\[data-dsh-power-row\]\{[\s\S]*display:flex!important/)
     assert.match(css, /margin-left:0!important/)
     assert.match(css, /margin-right:0!important/)
-    assert.match(css, /flex:none!important/)
-    assert.ok(css.includes('> :first-child'), 'the shrink override must be scoped to the existing occupant')
+    // The account occupant shrinks and the trigger keeps its natural width: the
+    // trigger is the flex-grow item that parks itself at the right edge.
+    assert.match(css, /data-dsh-power-anchor\]\{[\s\S]*flex:1 1 auto!important/)
+    assert.match(css, /flex:0 0 auto!important/)
+    assert.match(css, /justify-content:flex-end!important/)
+    assert.ok(css.includes(':not([data-dsh-power-anchor])'), 'the shrink override must be scoped to the existing occupant')
     assert.equal(document.appended[0].dataset.pluginCss, '@deepseek-ai/dsh-plugin-power-button/sidebar-row.css')
     assert.equal(typeof dispose, 'function')
     dispose()

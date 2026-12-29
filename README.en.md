@@ -4,6 +4,9 @@
 [中文](README.md)
 
 
+> **Maintained fork:** this repository is forked from [WovenJunct/dsh-plugin-power-button](https://github.com/WovenJunct/dsh-plugin-power-button) and maintained by 17612587. It fixes the button being pushed out of the sidebar account row on DSH 0.3/0.4 (see [CHANGELOG](CHANGELOG.md)). The original author's copyright and attribution are kept in [LICENSE](LICENSE).
+
+
 > Adds a **power button** to the DeepSeek Harness (DSH) desktop sidebar. It sits at the
 > **far right of the account button** in the bottom-left corner and opens a two-item menu —
 > **Shut down** and **Restart** — instead of Settings / Feedback / Sign out. Shutting down
@@ -207,7 +210,7 @@ Requires the DSH desktop app. Replace the profile name as needed (the desktop pr
 
 ```sh
 # from GitHub
-dsh plugin --profile desktop add github:WovenJunct/dsh-plugin-power-button
+dsh plugin --profile desktop add github:17612587/dsh-plugin-power-button
 
 # or from a local directory (Windows path shown; use /path/to/... on Linux/macOS)
 dsh plugin --profile desktop add file:D:/path/to/dsh-plugin-power-button

@@ -4,6 +4,9 @@
 [English](README.en.md)
 
 
+> **维护分支 / Maintained fork：** 本仓库 fork 自 [WovenJunct/dsh-plugin-power-button](https://github.com/WovenJunct/dsh-plugin-power-button)，由 17612587 继续维护，修复了 DSH 0.3/0.4 上按钮被账号行挤出可视区的问题（详见 [CHANGELOG](CHANGELOG.md)）。原作者的版权与署名保留在 [LICENSE](LICENSE) 中。
+
+
 > 给 DeepSeek Harness（DSH）桌面端的侧边栏加一个 **关机按钮**：它出现在左下角**用户按钮的最右侧**，点开只有一个 **关机** 和一个 **重新启动** —— 不掺杂「设置 / 用户反馈 / 退出登录」，也**不会**像点窗口关闭那样缩进任务栏托盘。
 
 ![点开电源按钮：只有「关机」和「重新启动」](docs/demo.png)
@@ -129,7 +132,7 @@ DSH 桌面端是**两个进程**：
 
 ```sh
 # 从 GitHub 安装
-dsh plugin --profile desktop add github:WovenJunct/dsh-plugin-power-button
+dsh plugin --profile desktop add github:17612587/dsh-plugin-power-button
 
 # 或者从本地目录安装（Windows 路径示例；Linux/macOS 用 /path/to/...）
 dsh plugin --profile desktop add file:D:/path/to/dsh-plugin-power-button
