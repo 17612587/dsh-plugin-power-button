@@ -181,7 +181,7 @@ Other security-relevant properties:
 
 | How DSH runs | Platform | Shut down / restart | Notes |
 |---|---|---|---|
-| **Desktop app** | **Windows 10 / 11** | ✅ **Works** — the only verified target | Needs the Electron shell → Host child relationship and the Windows process model; verified on DSH desktop `0.2.0-rc.2` |
+| **Desktop app** | **Windows 10 / 11** | ✅ **Works** — the only verified target | Needs the Electron shell → Host child relationship and the Windows process model; verified on DSH desktop `0.4.0-rc.1` |
 | Desktop app | macOS / Linux | ❌ Not supported | Button hidden, route refuses. The implementation is Windows-specific (pid semantics, the `ELECTRON_RUN_AS_NODE` launch trick, the `explorer.exe` fallback) |
 | `dsh web` (terminal server, browser client) | any | ❌ Not supported | There is no desktop shell to terminate, so the button hides and the route refuses; it deliberately does not pretend to "stop the server" |
 
@@ -192,12 +192,16 @@ nor crashes — it simply does not appear.
 
 ## Compatibility
 
-- Implemented against **DSH desktop 0.2.0-rc.2 on Windows**, checked against the installed
-  application's own sources; the manifest declares `dsh.engines.dsh: >=0.2.0-rc.1`.
+- Verified on **DSH desktop 0.4.0-rc.1 on Windows**; the manifest declares `dsh.engines.dsh: >=0.2.3 <0.5.0`.
+  The sidebar layout bug on DSH 0.3.0+ (the account button pushing the trigger out of view) is fixed:
+  account button left-aligned, power button right-aligned, on the same row.
 - Shutdown/restart is **Windows desktop only**. On macOS/Linux and under `dsh web` the plugin
   hides its button and refuses the request — it never errors and never crashes.
 - Uses only public Cordis services (`webServer`, `agents`, `jobs`, `sessions`) and official slots
   (`sidebar.footer.action`, `shell.overlay`).
+- The HTTP route declares `auth: 'required'`, so DSH's own `webserver/authorize` admits each
+  request before the plugin handler runs (the plugin's Content-Type / Origin / POST / nonce
+  checks stay as a second line).
 
 ---
 

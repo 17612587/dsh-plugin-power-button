@@ -524,14 +524,33 @@ function registerRoute(ctx, routePath, handler) {
   } catch {
     webServer = undefined
   }
+  /**
+   * Every registration declares its admission policy explicitly.
+   *
+   * `auth: 'required'` means DSH's `webserver/authorize` decides whether a
+   * request may reach the handler, using the same host authentication as every
+   * other signed-in surface. Leaving `auth` absent means the same policy today,
+   * but the catalogue's HTTP-route notice exists because "absent" is implicit:
+   * a reader of the manifest cannot tell whether admission was considered.
+   *
+   * `required` (not `anonymous`): this route restarts or shuts down the whole
+   * desktop application. It needs the signed-in owner, not an anonymous caller,
+   * and the page that owns the button always carries that session.
+   */
+  const route = {
+    kind: 'exact',
+    path: routePath,
+    handler,
+    auth: 'required',
+  }
   if (webServer !== undefined && typeof webServer.register === 'function') {
-    attempts.push(() => webServer.register({ kind: 'exact', path: routePath, handler }))
+    attempts.push(() => webServer.register(route))
   }
   try {
     const operatorCtx = ctx.get('connection')?.operator?.ctx
     const operatorWeb = operatorCtx?.get?.('webServer')
     if (operatorWeb !== undefined && operatorWeb !== webServer && typeof operatorWeb.register === 'function') {
-      attempts.push(() => operatorWeb.register({ kind: 'exact', path: routePath, handler }))
+      attempts.push(() => operatorWeb.register(route))
     }
   } catch {
     // No connection scope in this composition; the plain registration stands.
@@ -557,7 +576,11 @@ function registerRoute(ctx, routePath, handler) {
  */
 export function mountPowerRoute(ctx, deps = {}) {
   const service = new PowerButtonService(ctx, deps)
-  const dispose = registerRoute(ctx, ROUTE, async (req, res) => {
+  // The host has already run `webserver/authorize` for this route (declared
+  // `auth: 'required'`) before this handler is invoked, and hands the admitted
+  // peer in as the third argument. The checks below are the plugin's own
+  // second line (JSON content type, loopback Origin, POST only, page nonce).
+  const dispose = registerRoute(ctx, ROUTE, async (req, res, _peer) => {
     const refusal = transportRefusal(req)
     if (refusal !== null) {
       ctx.logger?.warn?.(`[dsh-plugin-power-button] refused ${req.method} ${ROUTE}: ${refusal}`)

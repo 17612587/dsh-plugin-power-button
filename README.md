@@ -110,7 +110,7 @@ DSH 桌面端是**两个进程**：
 
 | 运行方式 | 平台 | 关机 / 重启 | 说明 |
 |---|---|---|---|
-| **DSH 桌面端** | **Windows 10 / 11** | ✅ **可用**（本插件唯一验证过的目标） | 需要 Electron 外壳与 Host 子进程的父子关系、以及 Windows 的进程模型；已在 DSH 桌面端 `0.2.0-rc.2` 实测 |
+| **DSH 桌面端** | **Windows 10 / 11** | ✅ **可用**（本插件唯一验证过的目标） | 需要 Electron 外壳与 Host 子进程的父子关系、以及 Windows 的进程模型；已在 DSH 桌面端 `0.4.0-rc.1` 实测 |
 | DSH 桌面端 | macOS / Linux | ❌ 不支持 | 按钮隐藏、接口拒绝。当前实现绑定 Windows（pid 语义、`ELECTRON_RUN_AS_NODE` 启动方式、`explorer.exe` 兜底都是 Windows 专用） |
 | `dsh web`（终端里跑，浏览器访问） | 任意 | ❌ 不支持 | 没有「桌面外壳」可关，按钮隐藏、接口明确拒绝；不做「关掉服务器」这种半成品行为 |
 
@@ -118,8 +118,9 @@ DSH 桌面端是**两个进程**：
 
 ## 兼容性
 
-- 已在 **DSH 桌面端 0.2.0-rc.2（Windows）** 上按本机安装包源码核对实现并实测；`package.json` 声明 `dsh.engines.dsh: >=0.2.0-rc.1`。
+- 已在 **DSH 桌面端 0.4.0-rc.1（Windows）** 上实测；`package.json` 声明 `dsh.engines.dsh: >=0.2.3 <0.5.0`。侧边栏电源按钮的布局问题（0.3.0+ 上被账号按钮挤出可视区）已修复，电源与重启按钮现在同一行、账号左对齐、按钮右对齐。
 - 只用公开的 Cordis 服务（`webServer` / `agents` / `jobs` / `sessions`）与官方 slot（`sidebar.footer.action`、`shell.overlay`）和官方注入钩子（`webserver/index-inject`）。
+- 注册的 HTTP 路由显式声明 `auth: 'required'`：请求先经过 DSH 的 `webserver/authorize` 准入判定，再进入插件代码（插件自己的 Content-Type / Origin / POST / nonce 校验作为第二道防线）。
 - 无需编译、无需构建步骤，纯 JS；Node ≥ 20（DSH 自带运行时即可）。
 
 ---

@@ -774,6 +774,9 @@ await test('route: registers one exact path on the web carrier', () => {
   assert.equal(webServer.state.registrations.length, 1)
   assert.equal(webServer.state.registrations[0].kind, 'exact')
   assert.equal(webServer.state.registrations[0].path, host.ROUTE)
+  // The admission policy is declared, not left to the carrier's default:
+  // the shutdown route requires a signed-in owner.
+  assert.equal(webServer.state.registrations[0].auth, 'required')
   mounted.dispose()
 })
 

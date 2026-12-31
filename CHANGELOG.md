@@ -4,6 +4,53 @@ All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.9] — 2026-12-31
+
+### Changed
+
+- **HTTP 路由显式声明准入策略 `auth: 'required'`。** 之前注册路由时没有声明路由准入，
+  只靠插件自己检查 Host/Origin，这正是插件市场目录里"未接入 DSH 路由准入"提示所指的问题。
+  现在路由对象显式带上 `auth: 'required'`，请求由 DSH 自己的 `webserver/authorize`
+  在分发前判定（需要已登录的 owner 身份）；插件自己的 Content-Type / Origin / POST / nonce
+  校验保持不变，作为第二道防线。`auth: 'required'` 是 DSH 0.2.3 起 `WebRoute` 支持的
+  准入字段（未声明时默认也是 `required`，但隐式默认没有声明可读性）。
+- `dsh.engines.dsh` 从 `>=0.2.0-rc.1 <0.5.0` 收窄为 `>=0.2.3 <0.5.0`：路由准入在
+  0.2.3 起才由宿主路由层面执行，低于 0.2.3 的 DSH 不会应用 `WebRoute.auth`。
+- README 实测版本更新为 DSH 桌面端 0.4.0-rc.1（原为 0.2.0-rc.2）。
+
+### Fixed
+
+- 对齐 DSH 0.3.0+ 的侧边栏账号行：账号按钮左对齐、电源按钮右对齐，二者同一行；
+  通过限制账号按钮让其让出宽度，而不是另起一行（0.1.7 起）。
+
+## [0.1.7] — 2026-12-29
+
+### Changed
+
+- 账号按钮左对齐、电源按钮右对齐（行内 `justify-content:flex-start` + 触发器容器
+  `justify-content:flex-end`）。
+
+## [0.1.6] — 2026-12-29
+
+### Fixed
+
+- 电源按钮改回与账号按钮同一行：把 `.settingsArea` 内 `display:contents` 的包装层作为
+  宿主行并设为 flex，账号按钮 `flex:1 1 auto` 让出宽度，按钮固定在右侧。
+
+## [0.1.4] — 2026-12-29
+
+### Changed
+
+- 按钮改为挂在侧边栏页脚列 `div.footArea` 下作为独立一行（后于 0.1.6 被同方案取代）。
+- 按钮放大：命中区 38px（窄栏 40px）、图标 20px、主文字色，并加常显浅底。
+
+## [0.1.2] — 2026-12-29
+
+### Added
+
+- 本仓库成为 WovenJunct/dsh-plugin-power-button 的维护分支，修复 DSH 0.3/0.4 上按钮
+  不显示的问题；repository/homepage 指向本仓库。
+
 ## [0.1.3] — 2026-12-29
 
 ### Fixed
